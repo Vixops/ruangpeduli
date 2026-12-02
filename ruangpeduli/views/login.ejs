@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<div class="max-w-md mx-auto pt-2 sm:pt-6">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+    <h1 class="text-2xl font-bold text-emerald-900">RuangPeduli</h1>
+    <p class="text-sm text-slate-500 mt-1">Masuk ke akun untuk melanjutkan pendataan kondisi dan dukungan siswa.</p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="mt-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 text-xs sm:text-sm">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST" class="mt-4 space-y-4">
+      <label class="block">
+        <span class="text-sm font-semibold text-slate-700">Username</span>
+        <input type="text" name="username" required placeholder="Masukkan username" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none">
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-semibold text-slate-700">Password</span>
+        <input type="password" name="password" required placeholder="Masukkan password" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none">
+      </label>
+
+      <div class="pt-1">
+        <button type="submit" class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-2.5 transition cursor-pointer">
+          Masuk
+        </button>
+      </div>
+    </form>
+      <p class="mt-4 text-center text-xs text-slate-600">
+        Belum punya akun siswa? <a href="/register" class="font-semibold text-emerald-700 hover:underline">Daftar di sini</a>
+      </p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,145 @@
+<%- include('../partials/header') %>
+
+<% const item = (typeof p !== 'undefined' && p) ? p : null; %>
+
+<div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-slate-200">
+  <div>
+    <h1 class="text-2xl font-bold text-emerald-900">Halo, <%= user ? user.nama : 'Siswa' %></h1>
+    <p class="text-sm text-slate-600 mt-0.5">
+      Ceritakan kondisimu dengan nyaman. Kamu boleh memilih tidak menjawab pertanyaan sensitif.
+    </p>
+  </div>
+  <% if (item && item.updated_at) { %>
+    <span class="text-xs text-slate-500">Diperbarui: <%= item.updated_at %></span>
+  <% } %>
+</div>
+
+<% if (typeof sukses !== 'undefined' && sukses) { %>
+  <div class="mt-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm font-medium">
+    Terima kasih, datamu sudah tersimpan.
+  </div>
+<% } %>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="mt-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-medium">
+    <%= error %>
+  </div>
+<% } %>
+
+<div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="font-bold text-slate-900 text-sm">Status tindak lanjut</h2>
+      <span class="inline-block rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold px-3 py-1">
+        <%= (item && item.status && STATUS && STATUS[item.status]) ? STATUS[item.status] : ((item && item.status) ? item.status.replace(/_/g, ' ') : 'Belum ditinjau') %>
+      </span>
+    </div>
+    <p class="mt-3 text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+      <%= (item && item.pesan_siswa) ? item.pesan_siswa : 'Belum ada pesan dari petugas. Kami akan menghubungimu jika diperlukan.' %>
+    </p>
+  </section>
+
+  <form action="/siswa" method="POST" enctype="multipart/form-data" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+    <h2 class="font-bold text-slate-900 text-base pb-2 border-b border-slate-100">Formulir Kondisi Siswa</h2>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-slate-700">Alamat tempat tinggal</span>
+      <input
+        type="text"
+        name="alamat"
+        required
+        value="<%= (item && item.alamat) ? item.alamat : '' %>"
+        class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+      >
+    </label>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <% [
+        ['status_tinggal', 'Status tinggal'],
+        ['kondisi_hunian', 'Kondisi hunian'],
+        ['kondisi_keluarga', 'Kondisi keluarga']
+      ].forEach(([field, labelText]) => { %>
+        <label class="block">
+          <span class="text-sm font-semibold text-slate-700"><%= labelText %></span>
+          <select
+            name="<%= field %>"
+            required
+            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+          >
+            <option value="">Pilih jawaban…</option>
+            <% ((typeof OPSI !== 'undefined' && OPSI && OPSI[field]) ? OPSI[field] : []).forEach(([val, text]) => { %>
+              <option value="<%= val %>" <%= (item && item[field] === val) ? 'selected' : '' %>><%= text %></option>
+            <% }) %>
+          </select>
+        </label>
+      <% }) %>
+    </div>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-slate-700">Kendala yang ingin diceritakan <span class="font-normal text-slate-400">(opsional)</span></span>
+      <textarea
+        name="kendala"
+        rows="3"
+        class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+      ><%= (item && item.kendala) ? item.kendala : '' %></textarea>
+    </label>
+
+    <div class="space-y-3">
+      <label class="block">
+        <span class="text-sm font-semibold text-slate-700">Foto pendukung <span class="font-normal text-slate-400">(jpg/png, maks 2MB, opsional)</span></span>
+        <input
+          id="fotoInput"
+          type="file"
+          name="foto"
+          accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+          class="mt-1.5 block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 cursor-pointer"
+        >
+      </label>
+
+      <div id="fotoPreviewBox" class="<%= (item && item.foto) ? '' : 'hidden' %> rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <p id="fotoPreviewLabel" class="text-xs font-semibold text-slate-600 mb-2">
+          <%= (item && item.foto) ? 'Foto pendukung tersimpan:' : 'Pratinjau foto baru:' %>
+        </p>
+        <img
+          id="fotoPreviewImg"
+          src="<%= (item && item.foto) ? ('/foto/' + item.id + '?v=' + encodeURIComponent(item.updated_at || '')) : '' %>"
+          alt="Pratinjau foto pendukung"
+          onerror="this.closest('#fotoPreviewBox').classList.add('hidden')"
+          class="max-h-56 w-auto rounded-lg border border-slate-200 object-contain bg-white"
+        >
+      </div>
+    </div>
+
+    <div class="pt-2">
+      <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-2.5 transition cursor-pointer">
+        Simpan
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const input = document.getElementById('fotoInput');
+    const box = document.getElementById('fotoPreviewBox');
+    const img = document.getElementById('fotoPreviewImg');
+    const label = document.getElementById('fotoPreviewLabel');
+    let lastUrl = null;
+
+    if (!input || !box || !img || !label) return;
+
+    input.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(file);
+
+      img.src = lastUrl;
+      label.textContent = 'Pratinjau foto baru:';
+      box.classList.remove('hidden');
+    });
+  })();
+</script>
+
+<%- include('../partials/footer') %>

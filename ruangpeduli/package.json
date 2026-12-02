@@ -1,0 +1,17 @@
+{
+  "name": "ruangpeduli",
+  "version": "1.0.0",
+  "description": "Aplikasi Pendataan Kondisi dan Dukungan Siswa (tugas XI RPL)",
+  "main": "app.js",
+  "scripts": { "start": "node app.js", "seed": "node seed.js" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0"
+  }
+}

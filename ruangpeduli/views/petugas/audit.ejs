@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="pb-5 border-b border-slate-200">
+  <h1 class="text-2xl font-bold text-emerald-900">Riwayat Aktivitas</h1>
+  <p class="text-sm text-slate-500 mt-0.5">Catatan aksi login, lihat, ubah, dan ekspor.</p>
+</div>
+
+<div class="mt-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-emerald-50 border-b border-slate-200 text-emerald-950 text-xs uppercase">
+      <tr>
+        <th class="py-3 px-4 font-semibold">Waktu</th>
+        <th class="py-3 px-4 font-semibold">Pengguna</th>
+        <th class="py-3 px-4 font-semibold">Aksi</th>
+        <th class="py-3 px-4 font-semibold">Pengajuan</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      <% (rows || []).forEach(r => { %>
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 whitespace-nowrap text-slate-600"><%= r.waktu %></td>
+          <td class="py-3 px-4 font-medium text-slate-900"><%= r.nama %></td>
+          <td class="py-3 px-4"><span class="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-2.5 py-0.5"><%= r.aksi %></span></td>
+          <td class="py-3 px-4 text-slate-600"><%= r.pengajuan_id || '-' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

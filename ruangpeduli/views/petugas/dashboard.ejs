@@ -1,0 +1,7 @@
+<%- include('../partials/header') %>
+<div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold text-emerald-800">Ringkasan Status</h1>
+<a href="/petugas/ekspor" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl px-5 py-3">Ekspor ke Excel</a></div>
+<div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-3">
+<% data.forEach(d => { %><div class="bg-white rounded-2xl shadow p-4"><p class="text-3xl font-bold text-emerald-700"><%= d.jumlah %></p><p class="text-sm text-slate-600"><%= STATUS[d.status] %></p></div><% }) %>
+</div>
+<%- include('../partials/footer') %>
